@@ -1,0 +1,45 @@
+# Decisões iniciais
+
+Registo do contexto fechado no passo 1 do plano. As escolhas seguintes são as que a discussão tem de conseguir defender. Incrementos posteriores acrescentam uma entrada a este ficheiro quando a escolha for difícil.
+
+## Contexto
+
+A harness é uma ferramenta reutilizável de linha de comandos que configura projetos novos e automatiza as práticas de engenharia de software da cadeira. O projeto gerado serve para demonstrar que a harness funciona. O objeto da discussão é a harness.
+
+## Projeto que a harness cria
+
+`pes new` cria uma aplicação Java 21 de linha de comandos, com Maven e JUnit. É uma aplicação com `main`, e não uma biblioteca.
+
+A stack é a do guião de verificação estática. NullAway e Checker Framework já têm perfis Maven nesse ecossistema, por isso o template nasce com JDK 21 e os mesmos verificadores. A interface da harness é um comando de shell (`pes`), para o tema de terminal ficar visível e para a integração contínua chamar o mesmo comando.
+
+## Agente da demonstração
+
+O agente da demonstração é o Cursor. O contrato, a escrever em `AGENTS.md`, lista os comandos permitidos (`pes new`, `pes check`, `pes test`, `pes analyze`), manda correr a verificação dentro do contentor e recusa supressões de avisos. A harness indica os comandos e devolve um resumo `ok` / `fail` com o ficheiro da falha. O modelo continua a ser o do Cursor.
+
+## O que `pes check` considera falha
+
+`pes check` é o único caminho de verdade. A pessoa, o agente e a integração contínua chamam este comando, dentro do contentor. A execução falha quando qualquer fase falha:
+
+1. A resolução de dependências ou a compilação falha.
+2. Um teste falha.
+3. O NullAway, o Nullness Checker ou o Index Checker reporta um erro.
+
+O resumo tem uma linha por fase, com `ok` ou `fail` e o ficheiro da falha. Cada verificador corre à parte, com `clean`, porque cada um observa uma propriedade diferente: referências que podem ser `null`, o mesmo contrato de nullness confirmado por outro verificador, e índices válidos de arrays.
+
+## Ambiente e integração contínua
+
+O ambiente isolado é uma imagem Docker com JDK 21 e Maven 3.9 ou superior, versões fixadas na imagem. A integração contínua constrói essa imagem e corre `pes check`. O repositório está no GitLab da Faculdade (`git.alunos.di.fc.ul.pt`), por isso a pipeline é GitLab CI.
+
+O artefacto de entrega é uma tag Git no commit que a discussão percorre. Não há um serviço onde instalar a aplicação.
+
+## Fora de propósito
+
+- Interface gráfica.
+- Várias linguagens no template. O template é Java e Maven.
+- Deployment para a cloud.
+- Embutir um modelo de linguagem na harness.
+- Uma máquina virtual completa. A imagem Docker arranca mais depressa e é a mesma na integração contínua.
+
+## Estado deste passo
+
+Esta página fecha o contexto. Ainda não há comando `pes`, imagem, template, testes nem pipeline. Esses incrementos seguem nos passos seguintes e passam a constar daqui quando a decisão correspondente for tomada.
