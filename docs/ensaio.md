@@ -54,7 +54,7 @@ git tag
 git log --oneline --decorate
 ```
 
-Um incremento fechado: o branch `feature/agent`, o issue `docs/issues/11-agente.md`, e o commit `2712f71`, cuja mensagem cita esse ficheiro. A tag `v0.1` está em `8bcb811`, o commit em que `pes new` e `pes check` passaram pela primeira vez. A tag `v1.0` marca o commit da discussão e entra no passo do ZIP.
+Um incremento fechado: o branch `feature/agent`, o issue `docs/issues/11-agente.md`, e o commit `2712f71`, cuja mensagem cita esse ficheiro. A tag `v0.1` está em `8bcb811`, o commit em que `pes new` e `pes check` passaram pela primeira vez. A tag `v1.0` marca o commit da discussão. Nesse commit, `git describe --tags` mostra `v1.0`.
 
 ## 6. Uma limitação, dita como limite
 

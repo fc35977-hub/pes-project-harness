@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/rehearsal`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando o passo 14 estiver no `main`.
+O incremento atual é `feature/release`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` marca o commit que a discussão percorre.
 
 ## 1. Contexto
 
@@ -146,4 +146,16 @@ Feito, no branch `feature/rehearsal`. O guião está em `docs/ensaio.md` e o reg
 
 ## 14. ZIP
 
-Por fazer. O arquivo tem de incluir `.git`, a imagem tem de construir e `pes check` tem de passar na tag `v1.0`.
+Feito, no branch `feature/release`. O registo é `docs/issues/14-zip.md`. A tag `v1.0` aponta para o commit que fecha este passo.
+
+O arquivo fica ao lado do clone, em `pes-project-harness-v1.0.zip`. Inclui `.git` (história, branches, tags e configuração). Ficam de fora `target/`, `demo/target/` e o `.git` interno do `demo/`, que pertence ao projeto gerado e não à harness.
+
+A confirmação fez-se noutro diretório, depois de descompactar o ZIP. `docker build -t pes-harness docker/` concluiu. Dentro da imagem: OpenJDK 21.0.7 e Apache Maven 3.9.9. `./bin/pes check demo` passou:
+
+```text
+build    ok
+test     ok
+nullaway ok
+nullness ok
+index    ok
+```
