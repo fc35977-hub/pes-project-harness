@@ -1,6 +1,6 @@
 # Registo dos passos
 
-Branch de implementação: `feature/harness`, a partir de `feature/decisions`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+O incremento atual é `feature/ci`, criado a partir do `main` depois do merge do `feature/harness` (pull request #1). A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
 
 ## 1. Contexto
 
@@ -58,7 +58,13 @@ index    ok
 
 ## 6. Integração contínua
 
-Por fazer. Falta a pipeline GitLab CI a correr o mesmo `pes check`, com um push a falhar e o merge em `main` a passar.
+Em curso, no branch `feature/ci`.
+
+- `.github/workflows/ci.yml` corre `./bin/pes check demo`. É o mesmo comando usado no computador, dentro da imagem Docker. A pipeline é GitHub Actions porque o remote usado em casa é `github.com/fc35977-hub/pes-project-harness`.
+- Commit `fa42571` adiciona o workflow.
+- Commit `b392f22` altera o teste do `demo/` para esperar comprimento 1 quando o título não existe. O comportamento real continua a ser 0, por isso esta execução deve falhar.
+- O GitHub ainda não iniciou nenhuma execução. O separador Actions do repositório tem de ser ativado. Depois disso, a execução deste commit fica vermelha, o teste é reposto e a execução seguinte fica verde. Esses dois resultados ainda não estão guardados.
+- Não há deployment. O artefacto continua a ser a tag Git.
 
 ## 7. Verificação estática com defeito e correção
 
