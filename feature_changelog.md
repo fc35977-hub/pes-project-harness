@@ -1,6 +1,6 @@
 # Registo dos passos
 
-Branch de implementação: `feature/harness`, a partir de `feature/decisions`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+O incremento atual é `feature/static-analysis`, criado a partir do `main` depois do merge do `feature/harness`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
 
 ## 1. Contexto
 
@@ -58,11 +58,41 @@ index    ok
 
 ## 6. Integração contínua
 
-Por fazer. Falta a pipeline GitLab CI a correr o mesmo `pes check`, com um push a falhar e o merge em `main` a passar.
+Em curso, no branch `feature/ci`, e ainda não está neste branch.
+
+- `.github/workflows/ci.yml` corre `./bin/pes check demo`.
+- O commit `b392f22` deixa o teste do título em falta a falhar de propósito.
+- O GitHub Actions ainda não executou a pipeline. O teste ainda não foi reposto.
 
 ## 7. Verificação estática com defeito e correção
 
-Por fazer no histórico. Os perfis já passam no template. Falta um commit em que um verificador falha e o commit seguinte em que passa, para a discussão percorrer o par.
+Feito, no branch `feature/static-analysis`. O template permanece correto. Os pares estão no `demo/`, que é o projeto que a discussão percorre. Cada `pes analyze demo` correu dentro da imagem.
+
+Par de nullness. O commit `563d477` remove o teste `title == null` e chama `title.length()`. O `findTitle` pode devolver `null`.
+
+```text
+nullaway fail  /work/src/main/java/app/Catalog.java
+nullness fail  /work/src/main/java/app/Catalog.java
+index    ok
+```
+
+O Index Checker não vê este erro. O commit `a3542dc` repõe o teste e devolve 0 quando a pesquisa não encontra o título.
+
+Par de índices. O commit `e34f04d` muda o ciclo para `i <= titles.length`, por isso a última iteração usa uma posição que não existe.
+
+```text
+nullaway ok
+nullness ok
+index    fail  /work/src/main/java/app/Catalog.java
+```
+
+Os verificadores de nullness não veem este erro. O commit `559f5d8` repõe `i < titles.length`. A análise final passa:
+
+```text
+nullaway ok
+nullness ok
+index    ok
+```
 
 ## 8. Teste obrigatório no `pes new`
 
