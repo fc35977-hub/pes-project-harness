@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/ci`, criado a partir do `main` depois do merge do `feature/harness` (pull request #1). A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+O incremento atual é `feature/required-test`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
 
 ## 1. Contexto
 
@@ -58,21 +58,20 @@ index    ok
 
 ## 6. Integração contínua
 
-Em curso, no branch `feature/ci`.
-
-- `.github/workflows/ci.yml` corre `./bin/pes check demo`. É o mesmo comando usado no computador, dentro da imagem Docker. A pipeline é GitHub Actions porque o remote usado em casa é `github.com/fc35977-hub/pes-project-harness`.
-- Commit `fa42571` adiciona o workflow.
-- Commit `b392f22` altera o teste do `demo/` para esperar comprimento 1 quando o título não existe. O comportamento real continua a ser 0, por isso esta execução deve falhar.
-- O GitHub ainda não iniciou nenhuma execução. O separador Actions do repositório tem de ser ativado. Depois disso, a execução deste commit fica vermelha, o teste é reposto e a execução seguinte fica verde. Esses dois resultados ainda não estão guardados.
-- Não há deployment. O artefacto continua a ser a tag Git.
+O workflow está em `.github/workflows/ci.yml` e corre `./bin/pes check demo`. A resolução do conflito no changelog manteve este texto e o teste partido. A execução vermelha ficou registada: [run 46948587202](https://github.com/fc35977-hub/pes-project-harness/actions/runs/46948587202), no merge do `feature/ci` para o `main`. O commit `bb59ba0`, neste branch, repõe `assertEquals(0, ...)`.
 
 ## 7. Verificação estática com defeito e correção
 
-Por fazer no histórico. Os perfis já passam no template. Falta um commit em que um verificador falha e o commit seguinte em que passa, para a discussão percorrer o par.
+Feito no `feature/static-analysis`. A resolução do conflito no changelog apagou este registo; os commits continuam no histórico.
+
+- `563d477` remove o teste de `null`. NullAway e Nullness Checker falham. O Index Checker passa.
+- `a3542dc` repõe o teste.
+- `e34f04d` usa `i <= titles.length`. Só o Index Checker falha.
+- `559f5d8` repõe `i < titles.length`. Os três passam.
 
 ## 8. Teste obrigatório no `pes new`
 
-Por fazer como regra da harness. O template já inclui um teste, e esse teste fixa o comprimento 0 quando o título não existe. Falta `pes new` recusar um template sem testes.
+Feito. Depois de copiar o template, `pes new` procura um `*Test.java` em `src/test`. Se não houver nenhum, apaga a pasta criada e termina com erro. O template real tem `CatalogTest`, por isso um projeto normal continua a ser criado. Sem esse ficheiro, o comando recusou `WithoutTests`.
 
 ## 9. Debugging e profiling
 

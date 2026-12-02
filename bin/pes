@@ -90,6 +90,10 @@ cmd_new() {
 		sed "s/__PROJECT_NAME__/${name}/g" "$file" >"$tmp"
 		mv "$tmp" "$file"
 	done
+	if ! find "$name/src/test" -type f -name '*Test.java' | grep -q .; then
+		rm -rf "$name"
+		die "o projeto gerado tem de incluir pelo menos um teste em src/test"
+	fi
 	(
 		cd "$name"
 		git init -b main
