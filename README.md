@@ -8,4 +8,4 @@ docker build -t pes-harness docker/
 ./bin/pes check meu-projeto
 ```
 
-O registo do que cada passo implementou está em `project_steps.md`. As decisões estão em `docs/decisoes.md`.
+O registo do que cada passo implementou está em `feature_changelog.md`. As decisões estão em `docs/decisoes.md`.
