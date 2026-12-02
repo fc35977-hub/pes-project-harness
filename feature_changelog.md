@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/docs`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 13 e 14 estiverem no `main`.
+O incremento atual é `feature/rehearsal`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando o passo 14 estiver no `main`.
 
 ## 1. Contexto
 
@@ -135,7 +135,14 @@ Feito, no branch `feature/docs`. O registo é `docs/issues/12-documentacao.md`.
 
 ## 13. Ensaio da discussão
 
-Por fazer.
+Feito, no branch `feature/rehearsal`. O guião está em `docs/ensaio.md` e o registo é `docs/issues/13-ensaio.md`.
+
+1. `./bin/pes new ensaio` cria um projeto no host.
+2. `java -version` e `mvn -version` correm dentro da imagem `pes-harness`.
+3. `563d477` faz falhar os verificadores de nullness e deixa o Index Checker em `ok`. `e34f04d` faz o contrário.
+4. A pipeline verde do `main` é a [run 46972858201](https://github.com/fc35977-hub/pes-project-harness/actions/runs/46972858201). A vermelha, com o teste partido, é a [run 46948587202](https://github.com/fc35977-hub/pes-project-harness/actions/runs/46948587202).
+5. O branch `feature/agent`, o issue `docs/issues/11-agente.md` e o commit `2712f71` fecham um incremento. A tag `v0.1` está em `8bcb811`.
+6. A limitação a dizer em voz alta: o profile mede o `ProfileScenario`, não a harness inteira.
 
 ## 14. ZIP
 

@@ -54,4 +54,4 @@ O agente corre `pes new`, `pes check`, `pes test` e `pes analyze`. Esses três �
 
 ## Estado
 
-Os passos 1 a 12 estão fechados: decisões, repositório, imagem, `pes new`, `pes check`, pipeline, verificadores, teste obrigatório, debug, profile, issues, contrato do agente e a documentação da discussão. Faltam o ensaio e o ZIP.
+Os passos 1 a 13 estão fechados. Falta o ZIP com a tag `v1.0`.
