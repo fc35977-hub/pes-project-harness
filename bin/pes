@@ -1,0 +1,193 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+IMAGE="pes-harness"
+# Git Bash rewrites /work into a Windows path before docker.exe sees it.
+export MSYS_NO_PATHCONV=1
+export MSYS2_ARG_CONV_EXCL='*'
+
+die() {
+	echo "pes: $*" >&2
+	exit 1
+}
+
+host_path() {
+	if command -v cygpath >/dev/null 2>&1; then
+		cygpath -w "$1"
+	else
+		printf '%s\n' "$1"
+	fi
+}
+
+in_sandbox() {
+	[[ "${PES_SANDBOX:-}" == "1" ]]
+}
+
+ensure_image() {
+	if docker image inspect "$IMAGE" >/dev/null 2>&1; then
+		return 0
+	fi
+	echo "pes: a construir a imagem ${IMAGE}..."
+	docker build -t "$IMAGE" -f "$ROOT/docker/Dockerfile" "$ROOT/docker"
+}
+
+enter_sandbox() {
+	local cmd="$1"
+	local project="$2"
+	ensure_image
+	exec docker run --rm --entrypoint bash \
+		-e PES_SANDBOX=1 \
+		-v pes-m2:/root/.m2 \
+		-v "$(host_path "$ROOT"):/harness" \
+		-v "$(host_path "$project"):/work" \
+		-w /work \
+		"$IMAGE" \
+		/harness/bin/pes "$cmd"
+}
+
+require_project() {
+	local dir="$1"
+	[[ -f "$dir/pom.xml" ]] || die "não há pom.xml em ${dir}"
+}
+
+run_phase() {
+	local name="$1"
+	shift
+	local log where
+	log="$(mktemp)"
+	if "$@" >"$log" 2>&1; then
+		printf '%-8s ok\n' "$name"
+		rm -f "$log"
+		return 0
+	fi
+	where="$(grep -E -m1 -o '[^[:space:]]+\.java(:[0-9]+)?(\[[0-9,]+\])?' "$log" || true)"
+	if [[ -z "$where" ]]; then
+		where="$(grep -E -m1 '\[ERROR\]' "$log" | sed 's/^\[ERROR\] *//' || true)"
+	fi
+	printf '%-8s fail  %s\n' "$name" "$where"
+	rm -f "$log"
+	return 1
+}
+
+skip_rest() {
+	local name
+	for name in "$@"; do
+		printf '%-8s skip\n' "$name"
+	done
+}
+
+cmd_new() {
+	local name="${1:-}"
+	[[ -n "$name" ]] || die "uso: pes new <nome>"
+	[[ "$name" =~ ^[A-Za-z][A-Za-z0-9_-]*$ ]] || die "o nome só pode ter letras, números, _ e -"
+	[[ ! -e "$name" ]] || die "${name} já existe"
+	mkdir -p "$name"
+	cp -R "$ROOT/templates/java-maven/." "$name/"
+	local file tmp
+	for file in "$name/pom.xml" "$name/README.md"; do
+		tmp="$(mktemp)"
+		sed "s/__PROJECT_NAME__/${name}/g" "$file" >"$tmp"
+		mv "$tmp" "$file"
+	done
+	(
+		cd "$name"
+		git init -b main
+		git add .
+		git commit -m "Create the project from the pes java-maven template."
+	)
+	echo "pes: projeto ${name} criado"
+}
+
+maven_build() {
+	mvn -B -DskipTests clean package
+}
+
+maven_test() {
+	mvn -B test
+}
+
+maven_nullaway() {
+	mvn -B -Pnullaway clean compile
+}
+
+maven_nullness() {
+	mvn -B -Pchecker-nullness clean compile
+}
+
+maven_index() {
+	mvn -B -Pchecker-index clean compile
+}
+
+cmd_test() {
+	local dir="${1:-.}"
+	dir="$(cd "$dir" && pwd)"
+	require_project "$dir"
+	if ! in_sandbox; then
+		enter_sandbox test "$dir"
+	fi
+	cd "$dir"
+	run_phase test maven_test
+}
+
+cmd_analyze() {
+	local dir="${1:-.}"
+	dir="$(cd "$dir" && pwd)"
+	require_project "$dir"
+	if ! in_sandbox; then
+		enter_sandbox analyze "$dir"
+	fi
+	cd "$dir"
+	local fail=0
+	run_phase nullaway maven_nullaway || fail=1
+	run_phase nullness maven_nullness || fail=1
+	run_phase index maven_index || fail=1
+	return "$fail"
+}
+
+cmd_check() {
+	local dir="${1:-.}"
+	dir="$(cd "$dir" && pwd)"
+	require_project "$dir"
+	if ! in_sandbox; then
+		enter_sandbox check "$dir"
+	fi
+	cd "$dir"
+	if ! run_phase build maven_build; then
+		skip_rest test nullaway nullness index
+		return 1
+	fi
+	local fail=0
+	if ! run_phase test maven_test; then
+		skip_rest nullaway nullness index
+		return 1
+	fi
+	run_phase nullaway maven_nullaway || fail=1
+	run_phase nullness maven_nullness || fail=1
+	run_phase index maven_index || fail=1
+	return "$fail"
+}
+
+usage() {
+	cat <<'EOF'
+uso: pes <comando> [argumentos]
+
+  pes new <nome>     cria um projeto Java 21 + Maven
+  pes check [dir]    build, testes e análise estática no contentor
+  pes test [dir]     só os testes, no contentor
+  pes analyze [dir]  só a análise estática, no contentor
+EOF
+}
+
+main() {
+	local cmd="${1:-}"
+	case "$cmd" in
+		new) shift; cmd_new "$@" ;;
+		check) shift; cmd_check "$@" ;;
+		test) shift; cmd_test "$@" ;;
+		analyze) shift; cmd_analyze "$@" ;;
+		*) usage; exit 1 ;;
+	esac
+}
+
+main "$@"

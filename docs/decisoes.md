@@ -40,6 +40,14 @@ O artefacto de entrega é uma tag Git no commit que a discussão percorre. Não 
 - Embutir um modelo de linguagem na harness.
 - Uma máquina virtual completa. A imagem Docker arranca mais depressa e é a mesma na integração contínua.
 
-## Estado deste passo
+## Processo Git
 
-Esta página fecha o contexto. Ainda não há comando `pes`, imagem, template, testes nem pipeline. Esses incrementos seguem nos passos seguintes e passam a constar daqui quando a decisão correspondente for tomada.
+`main` recebe apenas incrementos que passaram em `pes check`. Cada incremento vive num branch `feature/<nome>`. `target/`, caches e o `.git` do projeto gerado ficam fora do histórico da harness. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+
+## Ambiente isolado
+
+A imagem é `maven:3.9.9-eclipse-temurin-21`, etiquetada localmente como `pes-harness`. O devcontainer usa o mesmo Dockerfile. `pes check`, `pes test` e `pes analyze` fora do contentor voltam a entrar nessa imagem. Sem Docker, esses comandos falham. `pes new` só copia o template e cria o primeiro commit, por isso corre no host. No Git Bash o script define `MSYS_NO_PATHCONV` para o Docker receber `/work` como caminho do contentor.
+
+## Estado
+
+Os passos 1 a 5 estão implementados: decisões, `.gitignore`, imagem, `pes new` e `pes check`. O `demo/` foi criado pelo comando, não à mão. Faltam a pipeline GitLab CI, o par de commits em que um verificador falha e depois passa, debug, profiling, o contrato do agente, a documentação de utilização e o ZIP.
