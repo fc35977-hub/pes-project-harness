@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/debug-profile`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+O incremento atual é `feature/traceability`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 11 a 14 estiverem no `main`.
 
 ## 1. Contexto
 
@@ -82,7 +82,20 @@ Feito, no branch `feature/debug-profile`. Os comandos estão em `docs/uso.md`.
 
 ## 10. Processo rastreável
 
-Parcial. Há branches e commits com o porquê. Faltam um issue por incremento, a citação do issue no commit, e a tag `v1.0`.
+Feito, no branch `feature/traceability`. Cada incremento tem um ficheiro em `docs/issues/`, e este commit cita-os. Não há GitHub CLI nesta máquina, por isso o registo fica no repositório, que é o que o plano prevê quando os issues não são abertos no servidor.
+
+- `docs/issues/01-contexto.md` cita `7f0db08`.
+- `docs/issues/02-repositorio.md` cita `86fba61`.
+- `docs/issues/03-sandbox.md` cita `2241706`.
+- `docs/issues/04-pes-new.md` e `docs/issues/05-pes-check.md` citam `8bcb811`.
+- `docs/issues/06-ci.md` cita `fa42571`, `b392f22` e `bb59ba0`.
+- `docs/issues/07-static-analysis.md` cita `563d477`, `a3542dc`, `e34f04d` e `559f5d8`.
+- `docs/issues/08-required-test.md` cita `edafd90`.
+- `docs/issues/09-debug-profile.md` cita `d167139` e `614d8e7`.
+
+A tag `v1.0` não foi criada. Marca o commit que a discussão vai percorrer, e os passos 11 a 14 ainda não estão nesse commit.
+
+A pipeline deixa de correr em todos os pushes. Corre nos pull requests e nos pushes para `main`, para um branch antigo não voltar a enviar um email de falha.
 
 ## 11. Contrato do agente
 
@@ -90,7 +103,7 @@ Por fazer. Faltam `AGENTS.md`, a regra do Cursor e uma volta completa: defeito, 
 
 ## 12. Documentação da discussão
 
-Parcial. `docs/decisoes.md` existe. Faltam `docs/uso.md`, `docs/arquitetura.md` e `docs/limitacoes.md`.
+Parcial. `docs/decisoes.md` e `docs/uso.md` existem. `docs/uso.md` cobre o debug e o profile. Faltam `docs/arquitetura.md`, `docs/limitacoes.md` e o resto dos comandos em `docs/uso.md`.
 
 ## 13. Ensaio da discussão
 
