@@ -17,6 +17,9 @@ public final class Catalog {
 
     public int titleLength(String query) {
         String title = findTitle(query);
+        if (title == null) {
+            return 0;
+        }
         return title.length();
     }
 
