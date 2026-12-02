@@ -150,4 +150,12 @@ Feito, no branch `feature/release`. O registo é `docs/issues/14-zip.md`. A tag 
 
 O arquivo fica ao lado do clone, em `pes-project-harness-v1.0.zip`. Inclui `.git` (história, branches, tags e configuração). Ficam de fora `target/`, `demo/target/` e o `.git` interno do `demo/`, que pertence ao projeto gerado e não à harness.
 
-A confirmação é noutro diretório: descompactar, `docker build -t pes-harness docker/`, e `./bin/pes check demo` na árvore da tag `v1.0`.
+A confirmação fez-se noutro diretório, depois de descompactar o ZIP. `docker build -t pes-harness docker/` concluiu. Dentro da imagem: OpenJDK 21.0.7 e Apache Maven 3.9.9. `./bin/pes check demo` passou:
+
+```text
+build    ok
+test     ok
+nullaway ok
+nullness ok
+index    ok
+```
