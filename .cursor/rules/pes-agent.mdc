@@ -1,0 +1,25 @@
+---
+description: Contrato do agente da harness PES. Verificação só com pes check, dentro do contentor.
+alwaysApply: true
+---
+
+# Agente da harness
+
+Edita código no workspace. A verificação corre no contentor, com um destes comandos:
+
+- `./bin/pes new <nome>`
+- `./bin/pes check [dir]`
+- `./bin/pes test [dir]`
+- `./bin/pes analyze [dir]`
+
+`pes check` é o comando que decide se a alteração passa. Lê o resumo e corrige o ficheiro da linha `fail`.
+
+```text
+build    ok
+test     ok
+nullaway fail  /work/src/main/java/app/Catalog.java
+```
+
+Neste exemplo, a desreferência de `null` está em `Catalog.java`. A correção devolve o teste de `null` ao código.
+
+Mantém os verificadores ligados. Não uses `@SuppressWarnings`, não retires um perfil Maven e não alteres a imagem Docker para obter `ok`.
