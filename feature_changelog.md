@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/required-test`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+O incremento atual é `feature/debug-profile`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
 
 ## 1. Contexto
 
@@ -75,7 +75,10 @@ Feito. Depois de copiar o template, `pes new` procura um `*Test.java` em `src/te
 
 ## 9. Debugging e profiling
 
-Por fazer. Faltam `pes debug`, `pes profile` e o cenário medido no `demo/`.
+Feito, no branch `feature/debug-profile`. Os comandos estão em `docs/uso.md`.
+
+- `pes debug demo` arranca `app.DebugScenario` com JDWP na porta 5005. O breakpoint na linha 10 mostrou `query = "Intro"` e `title = "Intro"`. O `return title.length() + 1` faz o `main` lançar `expected 5 but was 6`.
+- `pes profile demo` mede 4000 voltas sobre os três títulos. Com concatenação `+`, 295 ms. Com `StringBuilder`, 2 ms. O comprimento ficou 124000 nos dois casos. A diferença é a cópia da string crescente.
 
 ## 10. Processo rastreável
 

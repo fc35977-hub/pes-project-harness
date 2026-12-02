@@ -1,17 +1,17 @@
 package app;
 
-/** Percorre os títulos muitas vezes. A primeira versão junta as strings com +. */
+/** Percorre os títulos muitas vezes. Junta as strings com StringBuilder. */
 public final class ProfileScenario {
     static final int ROUNDS = 4000;
 
     public static String joinTitles(String[] titles) {
-        String joined = "";
+        StringBuilder joined = new StringBuilder();
         for (int i = 0; i < ROUNDS; i++) {
             for (String title : titles) {
-                joined = joined + title;
+                joined.append(title);
             }
         }
-        return joined;
+        return joined.toString();
     }
 
     public static void main(String[] args) {
@@ -19,6 +19,6 @@ public final class ProfileScenario {
         long start = System.nanoTime();
         int length = joinTitles(titles).length();
         long ms = (System.nanoTime() - start) / 1_000_000L;
-        System.out.println("mode=concat length=" + length + " ms=" + ms);
+        System.out.println("mode=builder length=" + length + " ms=" + ms);
     }
 }
