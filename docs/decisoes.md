@@ -14,7 +14,7 @@ A stack é a do guião de verificação estática. NullAway e Checker Framework 
 
 ## Agente da demonstração
 
-O agente da demonstração é o Cursor. O contrato, a escrever em `AGENTS.md`, lista os comandos permitidos (`pes new`, `pes check`, `pes test`, `pes analyze`), manda correr a verificação dentro do contentor e recusa supressões de avisos. A harness indica os comandos e devolve um resumo `ok` / `fail` com o ficheiro da falha. O modelo continua a ser o do Cursor.
+O agente da demonstração é o Cursor. O contrato está em `AGENTS.md` e em `.cursor/rules/pes-agent.mdc`. Lista os comandos permitidos (`pes new`, `pes check`, `pes test`, `pes analyze`), manda correr a verificação dentro do contentor e recusa supressões de avisos. A harness indica os comandos e devolve um resumo `ok` / `fail` com o ficheiro da falha. O modelo continua a ser o do Cursor.
 
 ## O que `pes check` considera falha
 
@@ -47,6 +47,10 @@ O artefacto de entrega é uma tag Git no commit que a discussão percorre. Não 
 ## Ambiente isolado
 
 A imagem é `maven:3.9.9-eclipse-temurin-21`, etiquetada localmente como `pes-harness`. O devcontainer usa o mesmo Dockerfile. `pes check`, `pes test` e `pes analyze` fora do contentor voltam a entrar nessa imagem. Sem Docker, esses comandos falham. `pes new` só copia o template e cria o primeiro commit, por isso corre no host. No Git Bash o script define `MSYS_NO_PATHCONV` para o Docker receber `/work` como caminho do contentor.
+
+## O que o agente pode executar
+
+O agente corre `pes new`, `pes check`, `pes test` e `pes analyze`. Esses três últimos correm dentro da imagem. `pes debug` e `pes profile` ficam reservados aos cenários de `docs/uso.md`. Perante uma linha `fail`, o agente corrige o ficheiro indicado e volta a correr `pes check`. A imagem, os perfis dos verificadores e os testes mantêm-se.
 
 ## Estado
 
