@@ -7,6 +7,6 @@ import org.junit.jupiter.api.Test;
 class CatalogTest {
     @Test
     void missingTitleHasLengthZero() {
-        assertEquals(1, new Catalog().titleLength("Missing title"));
+        assertEquals(0, new Catalog().titleLength("Missing title"));
     }
 }
