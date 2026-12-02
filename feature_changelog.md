@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/traceability`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 11 a 14 estiverem no `main`.
+O incremento atual é `feature/agent`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 12 a 14 estiverem no `main`.
 
 ## 1. Contexto
 
@@ -99,7 +99,30 @@ A pipeline deixa de correr em todos os pushes. Corre nos pull requests e nos pus
 
 ## 11. Contrato do agente
 
-Por fazer. Faltam `AGENTS.md`, a regra do Cursor e uma volta completa: defeito, `pes check` a falhar, correção, `pes check` a passar.
+Feito, no branch `feature/agent`. O contrato está em `AGENTS.md` e em `.cursor/rules/pes-agent.mdc`. `docs/decisoes.md` ganhou a entrada sobre o que o agente pode executar. O registo do incremento é `docs/issues/11-agente.md`.
+
+A volta completa ficou em dois commits de `demo/src/main/java/app/Catalog.java`:
+
+- `494d84c` acrescenta `String missing = null` e chama `missing.length()` dentro de `printAll`.
+- `pes check demo` leu a causa e falhou assim:
+
+```text
+build    ok
+test     ok
+nullaway fail  /work/src/main/java/app/Catalog.java
+nullness fail  /work/src/main/java/app/Catalog.java
+index    ok
+```
+
+- A correção tira essa desreferência, sem supressão e sem mexer na imagem. `pes check demo` passou:
+
+```text
+build    ok
+test     ok
+nullaway ok
+nullness ok
+index    ok
+```
 
 ## 12. Documentação da discussão
 

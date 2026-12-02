@@ -28,8 +28,6 @@ public final class Catalog {
     }
 
     public void printAll() {
-        String missing = null;
-        System.out.println(missing.length());
         for (int i = 0; i < titles.length; i++) {
             System.out.println(titleAt(i));
         }
