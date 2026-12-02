@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/ci`, criado a partir do `main` depois do merge do `feature/harness` (pull request #1). A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão.
+O incremento atual é `feature/traceability`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 11 a 14 estiverem no `main`.
 
 ## 1. Contexto
 
@@ -58,29 +58,44 @@ index    ok
 
 ## 6. Integração contínua
 
-Em curso, no branch `feature/ci`.
-
-- `.github/workflows/ci.yml` corre `./bin/pes check demo`. É o mesmo comando usado no computador, dentro da imagem Docker. A pipeline é GitHub Actions porque o remote usado em casa é `github.com/fc35977-hub/pes-project-harness`.
-- Commit `fa42571` adiciona o workflow.
-- Commit `b392f22` altera o teste do `demo/` para esperar comprimento 1 quando o título não existe. O comportamento real continua a ser 0, por isso esta execução deve falhar.
-- O GitHub ainda não iniciou nenhuma execução. O separador Actions do repositório tem de ser ativado. Depois disso, a execução deste commit fica vermelha, o teste é reposto e a execução seguinte fica verde. Esses dois resultados ainda não estão guardados.
-- Não há deployment. O artefacto continua a ser a tag Git.
+O workflow está em `.github/workflows/ci.yml` e corre `./bin/pes check demo`. A resolução do conflito no changelog manteve este texto e o teste partido. A execução vermelha ficou registada: [run 46948587202](https://github.com/fc35977-hub/pes-project-harness/actions/runs/46948587202), no merge do `feature/ci` para o `main`. O commit `bb59ba0`, neste branch, repõe `assertEquals(0, ...)`.
 
 ## 7. Verificação estática com defeito e correção
 
-Por fazer no histórico. Os perfis já passam no template. Falta um commit em que um verificador falha e o commit seguinte em que passa, para a discussão percorrer o par.
+Feito no `feature/static-analysis`. A resolução do conflito no changelog apagou este registo; os commits continuam no histórico.
+
+- `563d477` remove o teste de `null`. NullAway e Nullness Checker falham. O Index Checker passa.
+- `a3542dc` repõe o teste.
+- `e34f04d` usa `i <= titles.length`. Só o Index Checker falha.
+- `559f5d8` repõe `i < titles.length`. Os três passam.
 
 ## 8. Teste obrigatório no `pes new`
 
-Por fazer como regra da harness. O template já inclui um teste, e esse teste fixa o comprimento 0 quando o título não existe. Falta `pes new` recusar um template sem testes.
+Feito. Depois de copiar o template, `pes new` procura um `*Test.java` em `src/test`. Se não houver nenhum, apaga a pasta criada e termina com erro. O template real tem `CatalogTest`, por isso um projeto normal continua a ser criado. Sem esse ficheiro, o comando recusou `WithoutTests`.
 
 ## 9. Debugging e profiling
 
-Por fazer. Faltam `pes debug`, `pes profile` e o cenário medido no `demo/`.
+Feito, no branch `feature/debug-profile`. Os comandos estão em `docs/uso.md`.
+
+- `pes debug demo` arranca `app.DebugScenario` com JDWP na porta 5005. O breakpoint na linha 10 mostrou `query = "Intro"` e `title = "Intro"`. O `return title.length() + 1` faz o `main` lançar `expected 5 but was 6`.
+- `pes profile demo` mede 4000 voltas sobre os três títulos. Com concatenação `+`, 295 ms. Com `StringBuilder`, 2 ms. O comprimento ficou 124000 nos dois casos. A diferença é a cópia da string crescente.
 
 ## 10. Processo rastreável
 
-Parcial. Há branches e commits com o porquê. Faltam um issue por incremento, a citação do issue no commit, e a tag `v1.0`.
+Feito, no branch `feature/traceability`. Cada incremento tem um ficheiro em `docs/issues/`, e este commit cita-os. Não há GitHub CLI nesta máquina, por isso o registo fica no repositório, que é o que o plano prevê quando os issues não são abertos no servidor.
+
+- `docs/issues/01-contexto.md` cita `7f0db08`.
+- `docs/issues/02-repositorio.md` cita `86fba61`.
+- `docs/issues/03-sandbox.md` cita `2241706`.
+- `docs/issues/04-pes-new.md` e `docs/issues/05-pes-check.md` citam `8bcb811`.
+- `docs/issues/06-ci.md` cita `fa42571`, `b392f22` e `bb59ba0`.
+- `docs/issues/07-static-analysis.md` cita `563d477`, `a3542dc`, `e34f04d` e `559f5d8`.
+- `docs/issues/08-required-test.md` cita `edafd90`.
+- `docs/issues/09-debug-profile.md` cita `d167139` e `614d8e7`.
+
+A tag `v1.0` não foi criada. Marca o commit que a discussão vai percorrer, e os passos 11 a 14 ainda não estão nesse commit.
+
+A pipeline deixa de correr em todos os pushes. Corre nos pull requests e nos pushes para `main`, para um branch antigo não voltar a enviar um email de falha.
 
 ## 11. Contrato do agente
 
@@ -88,7 +103,7 @@ Por fazer. Faltam `AGENTS.md`, a regra do Cursor e uma volta completa: defeito, 
 
 ## 12. Documentação da discussão
 
-Parcial. `docs/decisoes.md` existe. Faltam `docs/uso.md`, `docs/arquitetura.md` e `docs/limitacoes.md`.
+Parcial. `docs/decisoes.md` e `docs/uso.md` existem. `docs/uso.md` cobre o debug e o profile. Faltam `docs/arquitetura.md`, `docs/limitacoes.md` e o resto dos comandos em `docs/uso.md`.
 
 ## 13. Ensaio da discussão
 

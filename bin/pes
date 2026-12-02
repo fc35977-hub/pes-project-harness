@@ -46,6 +46,20 @@ enter_sandbox() {
 		/harness/bin/pes "$cmd"
 }
 
+enter_sandbox_debug() {
+	local project="$1"
+	ensure_image
+	exec docker run --rm --entrypoint bash \
+		-e PES_SANDBOX=1 \
+		-p 5005:5005 \
+		-v pes-m2:/root/.m2 \
+		-v "$(host_path "$ROOT"):/harness" \
+		-v "$(host_path "$project"):/work" \
+		-w /work \
+		"$IMAGE" \
+		/harness/bin/pes debug
+}
+
 require_project() {
 	local dir="$1"
 	[[ -f "$dir/pom.xml" ]] || die "não há pom.xml em ${dir}"
@@ -90,6 +104,10 @@ cmd_new() {
 		sed "s/__PROJECT_NAME__/${name}/g" "$file" >"$tmp"
 		mv "$tmp" "$file"
 	done
+	if ! find "$name/src/test" -type f -name '*Test.java' | grep -q .; then
+		rm -rf "$name"
+		die "o projeto gerado tem de incluir pelo menos um teste em src/test"
+	fi
 	(
 		cd "$name"
 		git init -b main
@@ -145,6 +163,33 @@ cmd_analyze() {
 	return "$fail"
 }
 
+cmd_debug() {
+	local dir="${1:-.}"
+	dir="$(cd "$dir" && pwd)"
+	require_project "$dir"
+	if ! in_sandbox; then
+		enter_sandbox_debug "$dir"
+	fi
+	cd "$dir"
+	mvn -B -DskipTests package
+	echo "pes: debugger à escuta em localhost:5005"
+	echo "pes: breakpoint em app.DebugScenario, no return de title.length() + 1"
+	exec java -agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005 \
+		-cp target/classes app.DebugScenario
+}
+
+cmd_profile() {
+	local dir="${1:-.}"
+	dir="$(cd "$dir" && pwd)"
+	require_project "$dir"
+	if ! in_sandbox; then
+		enter_sandbox profile "$dir"
+	fi
+	cd "$dir"
+	mvn -B -DskipTests package
+	java -cp target/classes app.ProfileScenario
+}
+
 cmd_check() {
 	local dir="${1:-.}"
 	dir="$(cd "$dir" && pwd)"
@@ -176,6 +221,8 @@ uso: pes <comando> [argumentos]
   pes check [dir]    build, testes e análise estática no contentor
   pes test [dir]     só os testes, no contentor
   pes analyze [dir]  só a análise estática, no contentor
+  pes debug [dir]    arranca app.DebugScenario com o debugger na porta 5005
+  pes profile [dir]  mede app.ProfileScenario dentro do contentor
 EOF
 }
 
@@ -186,6 +233,8 @@ main() {
 		check) shift; cmd_check "$@" ;;
 		test) shift; cmd_test "$@" ;;
 		analyze) shift; cmd_analyze "$@" ;;
+		debug) shift; cmd_debug "$@" ;;
+		profile) shift; cmd_profile "$@" ;;
 		*) usage; exit 1 ;;
 	esac
 }
