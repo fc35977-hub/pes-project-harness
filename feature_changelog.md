@@ -1,6 +1,6 @@
 # Registo dos passos
 
-O incremento atual é `feature/agent`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 12 a 14 estiverem no `main`.
+O incremento atual é `feature/docs`. A tag `v0.1` marca o template a gerar projetos. A tag `v1.0` fica para o commit da discussão, quando os passos 13 e 14 estiverem no `main`.
 
 ## 1. Contexto
 
@@ -126,7 +126,12 @@ index    ok
 
 ## 12. Documentação da discussão
 
-Parcial. `docs/decisoes.md` e `docs/uso.md` existem. `docs/uso.md` cobre o debug e o profile. Faltam `docs/arquitetura.md`, `docs/limitacoes.md` e o resto dos comandos em `docs/uso.md`.
+Feito, no branch `feature/docs`. O registo é `docs/issues/12-documentacao.md`.
+
+- `docs/uso.md` junta pré-requisitos, a abertura do contentor, `pes new` e `pes check` ao debug e ao profile que já estavam escritos.
+- `docs/arquitetura.md` diz quem chama o `bin/pes`: a pessoa, o agente e a pipeline entram no mesmo contentor. `pes new` fica no host.
+- `docs/decisoes.md` corrige o sítio da pipeline: o remoto da Faculdade mantém-se, e a execução a partir de casa é GitHub Actions.
+- `docs/limitacoes.md` regista uma linguagem só, a ausência de deployment, o LiquidJava dependente do editor, e o profile limitado ao `ProfileScenario`.
 
 ## 13. Ensaio da discussão
 
