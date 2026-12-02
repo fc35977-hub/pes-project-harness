@@ -28,7 +28,7 @@ public final class Catalog {
     }
 
     public void printAll() {
-        for (int i = 0; i <= titles.length; i++) {
+        for (int i = 0; i < titles.length; i++) {
             System.out.println(titleAt(i));
         }
     }
