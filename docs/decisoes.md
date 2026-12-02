@@ -54,4 +54,4 @@ O agente corre `pes new`, `pes check`, `pes test` e `pes analyze`. Esses três �
 
 ## Estado
 
-Os passos 1 a 13 estão fechados. Falta o ZIP com a tag `v1.0`.
+Os passos 1 a 14 estão fechados. A tag `v1.0` marca o commit que a discussão percorre.
