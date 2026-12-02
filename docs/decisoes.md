@@ -28,9 +28,9 @@ O resumo tem uma linha por fase, com `ok` ou `fail` e o ficheiro da falha. Cada 
 
 ## Ambiente e integração contínua
 
-O ambiente isolado é uma imagem Docker com JDK 21 e Maven 3.9 ou superior, versões fixadas na imagem. A integração contínua constrói essa imagem e corre `pes check`. O repositório está no GitLab da Faculdade (`git.alunos.di.fc.ul.pt`), por isso a pipeline é GitLab CI.
+O ambiente isolado é uma imagem Docker com JDK 21 e Maven 3.9 ou superior, versões fixadas na imagem. A integração contínua constrói essa imagem e corre `pes check`.
 
-O artefacto de entrega é uma tag Git no commit que a discussão percorre. Não há um serviço onde instalar a aplicação.
+O remoto da Faculdade continua a ser `git.alunos.di.fc.ul.pt`. A partir de casa esse nome não resolve. O remoto onde a pipeline corre é o GitHub `fc35977-hub/pes-project-harness`, com GitHub Actions. O artefacto de entrega é o ZIP com o `.git` e a tag do commit que a discussão percorre. Não há um serviço onde instalar a aplicação.
 
 ## Fora de propósito
 
@@ -54,4 +54,4 @@ O agente corre `pes new`, `pes check`, `pes test` e `pes analyze`. Esses três �
 
 ## Estado
 
-Os passos 1 a 5 estão implementados: decisões, `.gitignore`, imagem, `pes new` e `pes check`. O `demo/` foi criado pelo comando, não à mão. Faltam a pipeline GitLab CI, o par de commits em que um verificador falha e depois passa, debug, profiling, o contrato do agente, a documentação de utilização e o ZIP.
+Os passos 1 a 12 estão fechados: decisões, repositório, imagem, `pes new`, `pes check`, pipeline, verificadores, teste obrigatório, debug, profile, issues, contrato do agente e a documentação da discussão. Faltam o ensaio e o ZIP.
