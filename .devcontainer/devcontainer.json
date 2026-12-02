@@ -1,0 +1,12 @@
+{
+  "name": "pes-harness",
+  "build": {
+    "dockerfile": "../docker/Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/work",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+  "containerEnv": {
+    "PES_SANDBOX": "1"
+  }
+}
